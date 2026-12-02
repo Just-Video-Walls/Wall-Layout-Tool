@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Wall Layout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE: bare job-site tool, nothing extra. IDEA: the bar layout sketch an installer draws before lasering.
+   PICTURE: to-scale wall on the dark backer, bars, nested height lines from the wall bottom. COLOUR/TYPE: same family as Video Wall Fit.
+   LAYOUT: three small input groups on the left (top on phones), the drawing beside them. */
+:root{
+  --bg:#e9ecee; --surface:#ffffff; --surface-2:#f4f6f7; --ink:#1b2126; --muted:#5a656e; --line:#cfd6db;
+  --ply:#ffd500; --ply-edge:#e6b800; --backer:#262c32; --bar:#59616a; --dim:#1d5ea6; --wire:#0d8f86; --on-wire:#ffffff; --plate:#14171a; --plate-dot:#e9ecee;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#13171b; --surface:#1b2126; --surface-2:#20272d; --ink:#e4e9ec; --muted:#97a3ac; --line:#2e3840;
+  --ply:#e8c400; --ply-edge:#ffd60a; --backer:#090c0f; --bar:#4a535c; --dim:#6aa9f5; --wire:#2dd4bf; --on-wire:#06201d; --plate:#05070a; --plate-dot:#97a3ac; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#13171b; --surface:#1b2126; --surface-2:#20272d; --ink:#e4e9ec; --muted:#97a3ac; --line:#2e3840;
+  --ply:#e8c400; --ply-edge:#ffd60a; --backer:#090c0f; --bar:#4a535c; --dim:#6aa9f5; --wire:#2dd4bf; --on-wire:#06201d; --plate:#05070a; --plate-dot:#97a3ac; color-scheme:dark }
+
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;margin:0;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px;padding-block:16px 40px}
+h1{font-family:var(--f-display);font-weight:700;font-size:30px;letter-spacing:.02em;text-transform:uppercase;margin:0 0 14px;line-height:1}
+.grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+aside{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 16px 16px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:14px 0 4px;display:grid;gap:10px}
+fieldset:first-child{border-top:0}
+legend{font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:0;margin-bottom:2px;float:left;width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.f{display:grid;gap:3px;font-size:13px;color:var(--muted);font-weight:500}
+input[type=number],select{width:100%;font:500 16px var(--f-mono);color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:10px;min-height:44px}
+select{font-family:var(--f-body)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:600 15px var(--f-mono);min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:5px;background:var(--surface-2);color:var(--muted);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.link{font:500 13px var(--f-body);color:var(--dim);background:none;border:0;padding:6px 0;cursor:pointer;justify-self:start;text-decoration:underline}
+.note{font-size:13px;color:var(--muted);margin:0}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{flex:1;font:600 15px var(--f-mono);border:0;border-left:1px solid var(--line);background:var(--surface-2);color:var(--muted);min-height:44px;cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.pair{display:flex;flex-wrap:wrap;gap:16px 28px}
+.grp{flex:1 1 200px;display:grid;gap:8px;align-content:start}
+.sub{font-size:13px;color:var(--muted);font-weight:600}
+.tog{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:500;cursor:pointer}
+.tog input{width:22px;height:22px;accent-color:var(--ink);margin:0}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:14px;border-radius:7px;vertical-align:-2px;margin-right:6px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--dim);outline-offset:2px}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px}
+.draw{overflow-x:auto}
+.draw svg{display:block;width:100%;height:auto;max-height:82vh}
+@media (max-width:600px){.draw svg{width:680px;max-height:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Video Wall Layout</h1>
+  <div class="grid">
+    <aside>
+      <fieldset>
+        <legend>Video wall</legend>
+        <label class="f">Cabinet<select id="cab"><option value="jvw">JVW</option><option value="lunar">Lunar</option></select></label>
+        <div class="f" style="display:grid;gap:3px;font-size:13px;color:var(--muted);font-weight:500">Pixel pitch
+          <div class="seg" role="group" aria-label="Pixel pitch" id="pitchSeg"><button type="button" data-v="0.9">0.9</button><button type="button" data-v="1.2">1.2</button></div>
+        </div>
+        <label class="f">Size<select id="preset"></select></label>
+        <div class="row2">
+          <label class="f">Columns (wide)<input id="cols" type="number" min="1" max="30" step="1" inputmode="numeric"></label>
+          <label class="f">Rows (high)<input id="rows" type="number" min="1" max="26" step="1" inputmode="numeric"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Backer (cm)</legend>
+        <div class="row2">
+          <label class="f">Width<input id="backerW" type="number" step="any" inputmode="decimal"></label>
+          <label class="f">Height<input id="backerH" type="number" step="any" inputmode="decimal"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Show</legend>
+        <label class="tog"><input type="checkbox" id="showBars"> Bars and heights</label>
+        <label class="tog"><input type="checkbox" id="showWire"> Wiring</label>
+      </fieldset>
+      <fieldset id="barSet">
+        <legend>Bars</legend>
+        <div class="pair">
+          <div class="grp">
+            <div class="sub">Bar rows</div>
+            <div class="chips" id="barChips" role="group" aria-label="Rows that get a bar"></div>
+            <p class="note" id="barNote"></p>
+            <button type="button" class="link" id="barReset">Back to the usual rows</button>
+          </div>
+          <div class="grp">
+            <div class="sub">Bracket columns</div>
+            <div class="chips" id="brkChips" role="group" aria-label="Columns that get a bracket"></div>
+            <p class="note" id="brkNote"></p>
+            <button type="button" class="link" id="brkReset">Back to the usual columns</button>
+          </div>
+        </div>
+      </fieldset>
+    </aside>
+    <section class="sheet"><p class="note" id="cap" style="margin:0 0 6px"></p><div class="draw" id="draw"></div><div class="legend" id="legend" hidden></div></section>
+  </div>
+</div>
+
+<script>
+{
+const CAB_W=60, CAB_H=33.75; // JVW and Lunar share the size
+// row B laser line above the wall bottom, from the Peerless drawings: JVW 640 mm, Lunar 656 mm
+const rowB=()=>S.cab==='lunar'?65.6:64;
+const PRESETS=['2x2','3x3','4x4','5x5','6x6','7x7','8x8','9x9','10x10','5x4','6x3','6x4','7x5','8x6','9x6','9x7','10x5'];
+const KEY='vwlayout.lite.v1';
+const $=id=>document.getElementById(id);
+const L=i=>String.fromCharCode(65+i); // 0 = A, the bottom row
+let S={cab:'jvw',pitch:'1.2',showBars:true,showWire:false,cols:5,rows:5,backerW:301,backerH:169.5,bars:null,brk:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const cm=v=>(Math.round(v*100)/100).toFixed(2)+' cm';
+
+// usual bar rows (0 = A). 4-7 high come from the Peerless drawings and site practice;
+// other heights fall back to row B + second row from the top, filling in so no more than one cabinet is skipped.
+const KNOWN={4:[1,2],5:[1,2,3],6:[1,3,4],7:[1,2,4,5]};
+function usualBars(rows){
+  if(KNOWN[rows]) return KNOWN[rows].slice();
+  if(rows<2) return [];
+  const topBar=Math.max(1,rows-2), b=[1];
+  for(let i=3;i<topBar;i+=2) b.push(i);
+  if(topBar!==1) b.push(topBar);
+  return b;
+}
+// usual bracket columns (0 = column 1), from the Peerless drawings: odd widths get every odd column;
+// even widths get columns 1 and 2, then every other column (6 wide: 1, 2, 4, 6)
+function usualBrk(cols){
+  if(cols%2) {const b=[]; for(let k=0;k<cols;k+=2) b.push(k); return b;}
+  const b=[0]; for(let k=1;k<cols;k+=2) b.push(k); return b;
+}
+const brks=()=>(S.brk||usualBrk(S.cols)).filter(k=>k>=0&&k<S.cols).sort((a,b)=>a-b);
+const bars=()=>(S.bars||usualBars(S.rows)).filter(i=>i>=1&&i<S.rows).sort((a,b)=>a-b);
+
+function writeInputs(){
+  $('cab').value=S.cab;
+  document.querySelectorAll('#pitchSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.pitch));
+  $('showBars').checked=S.showBars; $('showWire').checked=S.showWire; $('barSet').hidden=!S.showBars;
+  for(const id of ['cols','rows','backerW','backerH']) if(document.activeElement!==$(id)) $(id).value=S[id]??'';
+  const cur=S.cols+'x'+S.rows;
+  $('preset').innerHTML='<option value="">Custom ('+S.cols+'×'+S.rows+')</option>'+PRESETS.map(p=>'<option value="'+p+'">'+p.replace('x','×')+'</option>').join('');
+  $('preset').value=PRESETS.includes(cur)?cur:'';
+  const on=bars();
+  let h=''; for(let i=1;i<S.rows;i++) h+='<button type="button" data-i="'+i+'" aria-pressed="'+on.includes(i)+'">'+L(i)+'</button>';
+  $('barChips').innerHTML=h||'<span class="note">A 1-high wall has no bar rows.</span>';
+  $('barNote').textContent=S.rows<2?'':(S.bars?'Your own rows. ':(KNOWN[S.rows]?'Usual rows for '+S.rows+' high. ':'Best guess for '+S.rows+' high. Check the Peerless drawing. '))+'Row A is the bottom row. Tap a row to add or remove its bar.';
+  $('barReset').hidden=!S.bars;
+  const bk=brks(); let g=''; for(let k=0;k<S.cols;k++) g+='<button type="button" data-k="'+k+'" aria-pressed="'+bk.includes(k)+'">'+(k+1)+'</button>';
+  $('brkChips').innerHTML=g;
+  $('brkNote').textContent=(S.brk?'Your own columns. ':'Usual columns for '+S.cols+' wide. ')+'Column 1 is on the left. Brackets sit at the center of each column.';
+  $('brkReset').hidden=!S.brk;
+}
+
+function draw(){
+  const host=$('draw'), rBW=S.backerW, rBH=S.backerH;
+  if(!(rBW>0&&rBH>0)){host.innerHTML='<p class="note">Enter the backer width and height.</p>';return}
+  const W=S.cols*CAB_W, H=S.rows*CAB_H, tLeft=(rBW-W)/2, tTop=(rBH-H)/2; // true clearance each side (wall centered)
+  const size=Math.max(rBW,rBH,W,H), fs=size*0.03, ns='vector-effect="non-scaling-stroke"';
+  // a gap or overhang of a few cm is only a pixel or two at true scale: draw small ones at a minimum size so they show
+  const mg=fs*0.45, ex=v=>(Math.abs(v)>0.005&&Math.abs(v)<mg)?Math.sign(v)*mg:v;
+  const left=ex(tLeft), top=ex(tTop), BW=W+2*left, BH=H+2*top, bot=top+H, widened=left!==tLeft||top!==tTop;
+  const xMin=Math.min(0,left), xMax=Math.max(BW,left+W), yMin=Math.min(0,top), yMax=Math.max(BH,bot);
+  const B=rowB(), on=B&&S.showBars?bars():[], sp=fs*3.7;
+  const bk=on.length?brks():[], chain=bk.length>0, yd=yMax+fs*1.3; // bracket dimension chain sits under the wall
+    const clr=v=>cm(Math.abs(v))+(v< -0.005?' over':'');
+  const rM=fs*(0.9+0.5*Math.max('RIGHT'.length,clr(tLeft).length)); // room for the right-side label
+  const vx=xMin-fs*1.2-sp*on.length, vy=yMin-fs*2.6, vw=xMax+rM-vx, vh=yMax+fs*(chain?3.6:1.8)-vy;
+  const T=(x,y,s,t,a)=>'<text x="'+x+'" y="'+y+'" font-size="'+s+'" '+(a||'')+'>'+t+'</text>';
+  let o='<svg viewBox="'+vx+' '+vy+' '+vw+' '+vh+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Video wall on the backer with bar heights" font-family="IBM Plex Mono, ui-monospace, monospace">';
+  // backer, then the translucent wall over it
+  o+='<rect x="0" y="0" width="'+BW+'" height="'+BH+'" fill="var(--backer)" stroke="var(--muted)" stroke-width="1" '+ns+'/>';
+  o+='<g fill="var(--ply)" fill-opacity=".3" stroke="var(--ply-edge)" stroke-width="0.5" '+ns+'>';
+  for(let r=0;r<S.rows;r++)for(let k=0;k<S.cols;k++) o+='<rect x="'+(left+k*CAB_W)+'" y="'+(top+r*CAB_H)+'" width="'+CAB_W+'" height="'+CAB_H+'"/>';
+  o+='</g><rect x="'+left+'" y="'+top+'" width="'+W+'" height="'+H+'" fill="none" stroke="var(--ply-edge)" stroke-width="1" '+ns+'/>';
+  o+='<rect x="0" y="0" width="'+BW+'" height="'+BH+'" fill="none" stroke="var(--muted)" stroke-width="0.75" '+ns+'/>';
+  // bars across the wall, laser line = top of the bar
+  const bh=fs*0.55, st='stroke="var(--ink)" stroke-width="1.75" '+ns;
+  on.forEach(i=>{ const y=bot-(B+(i-1)*CAB_H); o+='<rect x="'+(left+1.5)+'" y="'+y+'" width="'+(W-3)+'" height="'+bh+'" fill="var(--bar)"/>'; });
+  // brackets: a wall-plate pair above and below each bar at the center of each chosen column
+  if(on.length){
+    const pw=CAB_W*0.22, ph=Math.max(CAB_H*0.11,fs*0.32), dr=ph*0.16;
+    on.forEach(i=>{ const y=bot-(B+(i-1)*CAB_H);
+      brks().forEach(k=>{ const x=left+k*CAB_W+CAB_W/2;
+        for(const py of [y-ph*0.8, y+bh-ph*0.05])
+          o+='<rect x="'+(x-pw/2)+'" y="'+py+'" width="'+pw+'" height="'+ph+'" rx="'+ph*0.3+'" fill="var(--plate)" stroke="var(--muted)" stroke-width="0.5" '+ns+'/><circle cx="'+x+'" cy="'+(py+ph/2)+'" r="'+dr+'" fill="var(--plate-dot)"/>';
+      });
+    });
+  }
+  // nested height lines from the wall bottom, tallest outermost
+  if(on.length) o+='<line x1="'+(xMin-sp*on.length)+'" y1="'+bot+'" x2="'+xMin+'" y2="'+bot+'" '+st+' stroke-dasharray="3 3" opacity=".6"/>';
+  on.slice().reverse().forEach((i,k)=>{
+    const h=B+(i-1)*CAB_H, y=bot-h, x=xMin-sp*(on.length-k);
+    o+='<line x1="'+x+'" y1="'+bot+'" x2="'+x+'" y2="'+y+'" '+st+'/><line x1="'+x+'" y1="'+y+'" x2="'+(left+1.5)+'" y2="'+y+'" '+st+'/>';
+    o+='<circle cx="'+x+'" cy="'+bot+'" r="'+fs*0.12+'" fill="var(--ink)"/>';
+    o+=T(x+fs*0.2,y-fs*0.3,fs*0.66,(Math.round(h*100)/100).toFixed(2)+' cm','fill="var(--ink)" font-weight="600"');
+  });
+  // cabinet labels, small in each cabinet's top-left corner: row letter (A = bottom) + column number (1 = left)
+  {
+    const lf=Math.min(fs*0.62,CAB_H*0.19);
+    for(let r=0;r<S.rows;r++)for(let k=0;k<S.cols;k++)
+      o+=T(left+k*CAB_W+lf*0.5,bot-(r+1)*CAB_H+lf*1.25,lf,L(r)+(k+1),'fill="var(--ink)" font-family="IBM Plex Sans, system-ui, sans-serif" font-weight="500"');
+  }
+  // wiring: snake from A1 up column 1, down column 2, ... 1.2 = one homerun per two cabinets with a jumper; 0.9 = a homerun to every cabinet
+  if(S.showWire){
+    const seq=[]; for(let k=0;k<S.cols;k++) for(let i=0;i<S.rows;i++) seq.push([k%2===0?i:S.rows-1-i,k]);
+    const ctr=([r,k])=>[left+k*CAB_W+CAB_W/2, bot-(r+0.5)*CAB_H];
+    const pr=Math.min(fs*0.55,CAB_H*0.17), wst='stroke="var(--wire)" stroke-width="2.5" '+ns;
+    const pill=(pt,n,filled)=>{const [x,y]=pt, w=Math.max(pr*2,String(n).length*pr*0.95+pr*1.1);
+      return '<rect x="'+(x-w/2)+'" y="'+(y-pr)+'" width="'+w+'" height="'+(pr*2)+'" rx="'+pr+'" fill="'+(filled?'var(--wire)':'var(--surface)')+'" stroke="var(--wire)" stroke-width="2" '+ns+'/>'+
+        T(x,y+pr*0.38,pr*1.05,n,'text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif" font-weight="600" fill="'+(filled?'var(--on-wire)':'var(--wire)')+'"');};
+    // line between two cabinet centers with a chevron at its middle pointing toward b
+    const link=(a,b,w)=>{const st='stroke="var(--wire)" stroke-width="'+w+'" '+ns;
+      const mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2, d=Math.hypot(b[0]-a[0],b[1]-a[1]), ux=(b[0]-a[0])/d, uy=(b[1]-a[1])/d, h=pr*0.7;
+      return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" '+st+'/>'+
+        '<polyline points="'+(mx-ux*h-uy*h)+','+(my-uy*h+ux*h)+' '+(mx+ux*h*0.4)+','+(my+uy*h*0.4)+' '+(mx-ux*h+uy*h)+','+(my-uy*h-ux*h)+'" fill="none" '+st+' stroke-linecap="round" stroke-linejoin="round"/>';};
+    let lines='', pills='', cables=0;
+    const step=S.pitch==='1.2'?2:1;
+    for(let i=0;i<seq.length;i+=step){
+      cables++; const a=ctr(seq[i]); pills+=pill(a,cables,true);
+      if(step===2&&seq[i+1]){
+        // jumper from the homerun cabinet to the cabinet it feeds
+        const b=ctr(seq[i+1]); lines+=link(a,b,2.5);
+        pills+=pill(b,cables,false);
+      } else if(step===1&&seq[i+1]){
+        // 0.9: thin link to the next cabinet so the snake direction shows
+        lines+=link(a,ctr(seq[i+1]),1.5);
+      }
+    }
+    o+=lines+pills;
+    $('legend').hidden=false;
+    $('legend').innerHTML=S.pitch==='1.2'
+      ? '<span><b style="color:var(--ink)">'+cables+' homeruns</b> · 1.2 pitch</span><span><i style="background:var(--wire)"></i>Homerun lands here</span><span><i style="border:2px solid var(--wire)"></i>Fed by jumper</span><span>Arrow = jumper direction · snake starts at A1</span>'
+      : '<span><b style="color:var(--ink)">'+cables+' homeruns</b> · 0.9 pitch, one per cabinet</span><span>Arrows show the snake from A1, up column 1, down column 2…</span>';
+  } else $('legend').hidden=true;
+  // bracket spacing: wall left edge to the first bracket, then bracket to bracket (brackets sit at cabinet centers)
+  if(chain){
+    const xs=[left].concat(bk.map(k=>left+k*CAB_W+CAB_W/2)), tk=fs*0.3, dl='stroke="var(--ink)" stroke-width="1" '+ns;
+    const n=v=>(Math.round(v*100)/100)+' cm';
+    xs.forEach((x,i)=>{ o+='<line x1="'+x+'" y1="'+(i?bot+fs*0.15:bot)+'" x2="'+x+'" y2="'+(yd+tk)+'" '+dl+' stroke-dasharray="'+(i?'2 2':'0')+'" opacity="'+(i?'.7':'1')+'"/>'; });
+    o+='<line x1="'+xs[0]+'" y1="'+yd+'" x2="'+xs[xs.length-1]+'" y2="'+yd+'" '+dl+'/>';
+    for(let i=1;i<xs.length;i++){
+      const a=xs[i-1], b=xs[i];
+      o+='<line x1="'+(b-tk*0.7)+'" y1="'+(yd+tk*0.7)+'" x2="'+(b+tk*0.7)+'" y2="'+(yd-tk*0.7)+'" stroke="var(--ink)" stroke-width="1.75" '+ns+'/>';
+      o+=T((a+b)/2,yd-fs*0.3,fs*0.62,n(b-a),'text-anchor="middle" fill="var(--ink)" font-weight="600"');
+    }
+    o+='<line x1="'+(xs[0]-tk*0.7)+'" y1="'+(yd+tk*0.7)+'" x2="'+(xs[0]+tk*0.7)+'" y2="'+(yd-tk*0.7)+'" stroke="var(--ink)" stroke-width="1.75" '+ns+'/>';
+  }
+  // clearance (negative = overhang) on each side
+  const c=v=>cm(Math.abs(v))+(v< -0.005?' over':'');
+  const cx=left+W/2;
+  o+=T(cx,yMin-fs*0.45,fs*0.78,'TOP '+c(tTop),'text-anchor="middle" fill="var(--dim)" font-weight="500"');
+  o+=T(cx,yMax+fs*(chain?3.2:1.2),fs*0.78,'BOTTOM '+c(tTop),'text-anchor="middle" fill="var(--dim)" font-weight="500"');
+  o+=T(xMin,yMin-fs*1.55,fs*0.78,'LEFT '+c(tLeft),'fill="var(--dim)" font-weight="500"');
+  o+=T(xMax+fs*0.5,top+H/2,fs*0.78,'RIGHT','fill="var(--dim)" font-weight="500"');
+  o+=T(xMax+fs*0.5,top+H/2+fs*0.9,fs*0.78,c(tLeft),'fill="var(--dim)" font-weight="500"');
+  // backer size
+  $('cap').textContent='Backer '+cm(rBW)+' × '+cm(rBH)+(on.length?' · bar heights from the wall bottom':'')+(widened?' · small gaps enlarged to show':'');
+  host.innerHTML=o+'</svg>';
+}
+
+function update(){writeInputs();draw();save()}
+
+$('cab').addEventListener('change',e=>{S.cab=e.target.value;update()});
+['backerW','backerH'].forEach(id=>$(id).addEventListener('input',()=>{const v=parseFloat($(id).value);S[id]=isFinite(v)?v:null;draw();save()}));
+['cols','rows'].forEach(id=>$(id).addEventListener('input',()=>{
+  const v=parseInt($(id).value,10), max=id==='rows'?26:30;
+  if(v>=1&&v<=max){S[id]=v; if(id==='rows') S.bars=null; if(id==='cols') S.brk=null; update()}
+}));
+$('preset').addEventListener('change',e=>{if(!e.target.value)return;const p=e.target.value.split('x').map(Number);S.cols=p[0];S.rows=p[1];S.bars=null;S.brk=null;update()});
+$('barChips').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const i=+b.dataset.i, cur=bars();
+  S.bars=cur.includes(i)?cur.filter(x=>x!==i):cur.concat(i);
+  update();
+});
+$('barReset').addEventListener('click',()=>{S.bars=null;update()});
+$('brkChips').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const k=+b.dataset.k, cur=brks();
+  S.brk=cur.includes(k)?cur.filter(x=>x!==k):cur.concat(k);
+  update();
+});
+$('brkReset').addEventListener('click',()=>{S.brk=null;update()});
+$('pitchSeg').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; S.pitch=b.dataset.v; update()});
+$('showBars').addEventListener('change',e=>{S.showBars=e.target.checked; update()});
+$('showWire').addEventListener('change',e=>{S.showWire=e.target.checked; update()});
+update();
+}
+</script>
+</body>
+</html>
